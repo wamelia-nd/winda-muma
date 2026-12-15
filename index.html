@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Katalog Produk TKR, TITL &amp; DKV</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --surface: #1e293b;
+        --surface-2: #334155;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --tkr: #f97316;
+        --titl: #22c55e;
+        --dkv: #a855f7;
+        --border: rgba(255, 255, 255, 0.1);
+        --radius: 14px;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+      }
+
+      header {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        border-bottom: 1px solid var(--border);
+        padding: 2rem 1.25rem;
+        text-align: center;
+      }
+
+      header h1 {
+        font-size: clamp(1.5rem, 4vw, 2.25rem);
+        font-weight: 800;
+        margin-bottom: 0.45rem;
+      }
+
+      header p {
+        color: var(--muted);
+        max-width: 680px;
+        margin: 0 auto 1.3rem;
+        font-size: 0.95rem;
+      }
+
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.55rem;
+      }
+
+      .filter-btn,
+      .cart-btn {
+        border: 1px solid var(--border);
+        padding: 0.55rem 1.05rem;
+        border-radius: 999px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s ease;
+      }
+
+      .filter-btn {
+        background: var(--surface);
+        color: var(--text);
+      }
+
+      .filter-btn:hover {
+        background: var(--surface-2);
+      }
+
+      .filter-btn.active {
+        background: #f8fafc;
+        color: #0f172a;
+        border-color: #f8fafc;
+      }
+
+      .cart-btn {
+        background: #22c55e;
+        color: #052e16;
+        border-color: #22c55e;
+        font-weight: 800;
+      }
+
+      main {
+        max-width: 1160px;
+        margin: 2rem auto;
+        padding: 0 1.25rem 3.5rem;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+        gap: 1.4rem;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition:
+          transform 0.2s ease,
+          border-color 0.2s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(255, 255, 255, 0.24);
+      }
+
+      .card-banner {
+        height: 140px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.7rem;
+        position: relative;
+      }
+
+      .banner-tkr {
+        background: linear-gradient(135deg, rgba(249, 115, 22, 0.25), rgba(15, 23, 42, 0.92));
+      }
+
+      .banner-titl {
+        background: linear-gradient(135deg, rgba(34, 197, 94, 0.25), rgba(15, 23, 42, 0.92));
+      }
+
+      .banner-dkv {
+        background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(15, 23, 42, 0.92));
+      }
+
+      .badge {
+        position: absolute;
+        top: 0.8rem;
+        left: 0.8rem;
+        font-size: 0.72rem;
+        font-weight: 800;
+        padding: 0.22rem 0.65rem;
+        border-radius: 999px;
+        text-transform: uppercase;
+      }
+
+      .badge-tkr {
+        background: var(--tkr);
+        color: #fff;
+      }
+      .badge-titl {
+        background: var(--titl);
+        color: #052e16;
+      }
+      .badge-dkv {
+        background: var(--dkv);
+        color: #fff;
+      }
+
+      .card-body {
+        padding: 1.2rem;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .card-title {
+        font-size: 1.08rem;
+        font-weight: 700;
+        margin-bottom: 0.35rem;
+      }
+
+      .card-desc {
+        color: var(--muted);
+        font-size: 0.88rem;
+        margin-bottom: 0.9rem;
+        flex: 1;
+      }
+
+      .specs {
+        list-style: none;
+        font-size: 0.82rem;
+        color: #cbd5e1;
+        margin-bottom: 0.95rem;
+        border-top: 1px solid var(--border);
+        padding-top: 0.7rem;
+      }
+
+      .specs li {
+        margin-bottom: 0.24rem;
+      }
+
+      .card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--border);
+      }
+
+      .price {
+        font-weight: 800;
+        font-size: 1rem;
+      }
+
+      .btn-add {
+        background: #f8fafc;
+        color: #0f172a;
+        border: none;
+        padding: 0.5rem 0.88rem;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 0.83rem;
+        cursor: pointer;
+      }
+
+      .btn-add:hover {
+        opacity: 0.88;
+      }
+
+      /* Drawer Keranjang */
+      .drawer-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(2, 6, 23, 0.72);
+        display: none;
+        justify-content: flex-end;
+        z-index: 50;
+      }
+
+      .drawer-backdrop.open {
+        display: flex;
+      }
+
+      .drawer {
+        background: var(--surface);
+        border-left: 1px solid var(--border);
+        width: 100%;
+        max-width: 420px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        padding: 1.3rem;
+      }
+
+      .drawer-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 0.85rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .drawer-header h2 {
+        font-size: 1.12rem;
+      }
+
+      .close-btn {
+        background: var(--surface-2);
+        color: var(--text);
+        border: none;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .cart-list {
+        flex: 1;
+        overflow-y: auto;
+        padding: 1rem 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .empty-state {
+        color: var(--muted);
+        text-align: center;
+        margin-top: 3rem;
+        font-size: 0.9rem;
+      }
+
+      .cart-item {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0.8rem;
+      }
+
+      .cart-item-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-bottom: 0.3rem;
+      }
+
+      .cart-item-name {
+        font-weight: 700;
+        font-size: 0.9rem;
+      }
+
+      .remove-btn {
+        background: transparent;
+        color: #f87171;
+        border: none;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .cart-item-meta {
+        color: var(--muted);
+        font-size: 0.82rem;
+        margin-bottom: 0.55rem;
+      }
+
+      .qty-box {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+      }
+
+      .qty-btn {
+        background: var(--surface-2);
+        color: var(--text);
+        border: none;
+        width: 26px;
+        height: 26px;
+        border-radius: 6px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .qty-num {
+        min-width: 22px;
+        text-align: center;
+        font-weight: 700;
+        font-size: 0.88rem;
+      }
+
+      .drawer-footer {
+        border-top: 1px solid var(--border);
+        padding-top: 0.95rem;
+      }
+
+      .total-row {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 800;
+        font-size: 1rem;
+        margin-bottom: 0.85rem;
+      }
+
+      .form-group {
+        margin-bottom: 0.65rem;
+      }
+
+      .form-group input {
+        width: 100%;
+        padding: 0.55rem 0.7rem;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--text);
+        font-size: 0.88rem;
+      }
+
+      .checkout-btn {
+        width: 100%;
+        background: #22c55e;
+        color: #052e16;
+        border: none;
+        padding: 0.7rem;
+        border-radius: 10px;
+        font-weight: 800;
+        font-size: 0.92rem;
+        cursor: pointer;
+      }
+
+      .checkout-btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+
+      .toast {
+        position: fixed;
+        bottom: 1.25rem;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #f8fafc;
+        color: #0f172a;
+        padding: 0.55rem 1.05rem;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+        z-index: 70;
+      }
+
+      .toast.show {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Katalog Produk Jurusan TKR, TITL &amp; DKV</h1>
+      <p>Hiasan dinding besi (TKR), mesin pemotong &amp; pencacah rumput (TITL), dan kaos sablon (DKV). Klik <b>+ Keranjang</b> untuk memilih produk.</p>
+      <div class="toolbar">
+        <button type="button" class="filter-btn active" data-filter="all">Semua Produk</button>
+        <button type="button" class="filter-btn" data-filter="tkr">TKR — Hiasan Besi</button>
+        <button type="button" class="filter-btn" data-filter="titl">TITL — Mesin Pencacah Rumput</button>
+        <button type="button" class="filter-btn" data-filter="dkv">DKV — Kaos Sablon</button>
+        <button type="button" class="cart-btn" id="openCartBtn">Keranjang (<span id="cartCount">0</span>)</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="grid" id="productGrid"></div>
+    </main>
+
+    <div class="drawer-backdrop" id="cartBackdrop">
+      <aside class="drawer" aria-label="Keranjang Belanja">
+        <div class="drawer-header">
+          <h2>Keranjang Belanja</h2>
+          <button type="button" class="close-btn" id="closeCartBtn" aria-label="Tutup">✕</button>
+        </div>
+
+        <div class="cart-list" id="cartList"></div>
+
+        <div class="drawer-footer">
+          <div class="total-row">
+            <span>Total</span>
+            <span id="cartTotal">Rp 0</span>
+          </div>
+
+          <form id="checkoutForm">
+            <div class="form-group">
+              <input type="text" id="buyerName" placeholder="Nama Pemesan" required />
+            </div>
+            <div class="form-group">
+              <input type="text" id="buyerNote" placeholder="No. HP / Alamat / Catatan (ukuran, dll.)" required />
+            </div>
+            <button type="submit" class="checkout-btn" id="checkoutBtn" disabled>Buat Pesanan</button>
+          </form>
+        </div>
+      </aside>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+      const products = [
+        {
+          id: 'tkr-1',
+          jurusan: 'tkr',
+          badge: 'TKR',
+          bannerClass: 'banner-tkr',
+          badgeClass: 'badge-tkr',
+          icon: '🛠️',
+          title: 'Hiasan Dinding Besi Industrial',
+          desc: 'Hiasan dinding dari potongan besi hollow dan plat dengan las rapi serta cat anti-karat.',
+          specs: ['Bahan: Besi hollow & plat strip', 'Finishing: Cat hitam doff', 'Ukuran: 60 × 40 cm'],
+          price: 145000,
+        },
+        {
+          id: 'tkr-2',
+          jurusan: 'tkr',
+          badge: 'TKR',
+          bannerClass: 'banner-tkr',
+          badgeClass: 'badge-tkr',
+          icon: '🔩',
+          title: 'Hiasan Dinding Geometris Besi',
+          desc: 'Dekorasi dinding geometris minimalis buatan bengkel TKR untuk rumah atau ruang usaha.',
+          specs: ['Bahan: Plat besi pilihan', 'Finishing: Cat anti-karat & clear', 'Ukuran: 70 × 45 cm'],
+          price: 185000,
+        },
+        {
+          id: 'titl-1',
+          jurusan: 'titl',
+          badge: 'TITL',
+          bannerClass: 'banner-titl',
+          badgeClass: 'badge-titl',
+          icon: '⚙️',
+          title: 'Mesin Pemotong & Pencacah Rumput',
+          desc: 'Mesin pencacah rumput dan hijauan ternak dengan rangka kokoh serta sistem kelistrikan aman.',
+          specs: ['Sistem: Motor listrik & saklar aman', 'Rangka: Besi las kokoh', 'Fungsi: Cacah rumput & limbah kebun'],
+          price: 2350000,
+        },
+        {
+          id: 'titl-2',
+          jurusan: 'titl',
+          badge: 'TITL',
+          bannerClass: 'banner-titl',
+          badgeClass: 'badge-titl',
+          icon: '⚡',
+          title: 'Mesin Pencacah Rumput Kapasitas Besar',
+          desc: 'Mesin pencacah rumput dan pakan ternak dengan pisau baja tajam untuk kebutuhan lebih banyak.',
+          specs: ['Sistem: Kelistrikan terproteksi', 'Pisau: Baja tajam tahan lama', 'Fungsi: Pakan ternak & kompos'],
+          price: 3150000,
+        },
+        {
+          id: 'dkv-1',
+          jurusan: 'dkv',
+          badge: 'DKV',
+          bannerClass: 'banner-dkv',
+          badgeClass: 'badge-dkv',
+          icon: '👕',
+          title: 'Kaos Sablon Custom Grafis',
+          desc: 'Kaos katun dengan desain grafis karya siswa DKV dan sablon yang awet dicuci.',
+          specs: ['Bahan: Cotton Combed 24s / 30s', 'Sablon: Plastisol / DTF', 'Ukuran: S, M, L, XL, XXL'],
+          price: 85000,
+        },
+        {
+          id: 'dkv-2',
+          jurusan: 'dkv',
+          badge: 'DKV',
+          bannerClass: 'banner-dkv',
+          badgeClass: 'badge-dkv',
+          icon: '🎨',
+          title: 'Kaos Sablon Desain Komunitas',
+          desc: 'Kaos desain ilustrasi dan tipografi untuk angkatan, kelas, atau kegiatan sekolah.',
+          specs: ['Bahan: Cotton Combed nyaman', 'Sablon: Detail warna tajam', 'Ukuran: S, M, L, XL, XXL'],
+          price: 95000,
+        },
+      ];
+
+      let cart = [];
+      let currentFilter = 'all';
+
+      const productGrid = document.getElementById('productGrid');
+      const cartBackdrop = document.getElementById('cartBackdrop');
+      const openCartBtn = document.getElementById('openCartBtn');
+      const closeCartBtn = document.getElementById('closeCartBtn');
+      const cartList = document.getElementById('cartList');
+      const cartCount = document.getElementById('cartCount');
+      const cartTotal = document.getElementById('cartTotal');
+      const checkoutForm = document.getElementById('checkoutForm');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+      const toast = document.getElementById('toast');
+
+      function formatRupiah(amount) {
+        return 'Rp ' + amount.toLocaleString('id-ID');
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 1700);
+      }
+
+      function renderProducts() {
+        const list = currentFilter === 'all' ? products : products.filter((item) => item.jurusan === currentFilter);
+
+        productGrid.innerHTML = list
+          .map(
+            (item) => `
+        <article class="card">
+          <div class="card-banner ${item.bannerClass}">
+            <span class="badge ${item.badgeClass}">${item.badge}</span>
+            <span>${item.icon}</span>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">${item.title}</h2>
+            <p class="card-desc">${item.desc}</p>
+            <ul class="specs">
+              ${item.specs.map((spec) => `<li>• ${spec}</li>`).join('')}
+            </ul>
+            <div class="card-footer">
+              <span class="price">${formatRupiah(item.price)}</span>
+              <button type="button" class="btn-add" data-add="${item.id}">+ Keranjang</button>
+            </div>
+          </div>
+        </article>
+      `,
+          )
+          .join('');
+      }
+
+      function addToCart(productId) {
+        const product = products.find((item) => item.id === productId);
+        if (!product) return;
+
+        const found = cart.find((item) => item.id === productId);
+        if (found) {
+          found.qty += 1;
+        } else {
+          cart.push({ ...product, qty: 1 });
+        }
+
+        renderCart();
+        showToast(`Ditambahkan: ${product.title}`);
+      }
+
+      function changeQty(productId, delta) {
+        const found = cart.find((item) => item.id === productId);
+        if (!found) return;
+
+        found.qty += delta;
+        if (found.qty <= 0) {
+          cart = cart.filter((item) => item.id !== productId);
+        }
+        renderCart();
+      }
+
+      function removeItem(productId) {
+        cart = cart.filter((item) => item.id !== productId);
+        renderCart();
+      }
+
+      function renderCart() {
+        const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+        const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+        cartCount.textContent = totalItems;
+        cartTotal.textContent = formatRupiah(totalPrice);
+        checkoutBtn.disabled = cart.length === 0;
+
+        if (cart.length === 0) {
+          cartList.innerHTML = '<div class="empty-state">Keranjang masih kosong.<br>Klik <b>+ Keranjang</b> pada produk.</div>';
+          return;
+        }
+
+        cartList.innerHTML = cart
+          .map(
+            (item) => `
+        <div class="cart-item">
+          <div class="cart-item-top">
+            <span class="cart-item-name">${item.title}</span>
+            <button type="button" class="remove-btn" data-remove="${item.id}">Hapus</button>
+          </div>
+          <div class="cart-item-meta">${formatRupiah(item.price)} × ${item.qty} = <b>${formatRupiah(item.price * item.qty)}</b></div>
+          <div class="qty-box">
+            <button type="button" class="qty-btn" data-dec="${item.id}">-</button>
+            <span class="qty-num">${item.qty}</span>
+            <button type="button" class="qty-btn" data-inc="${item.id}">+</button>
+          </div>
+        </div>
+      `,
+          )
+          .join('');
+      }
+
+      productGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-add]');
+        if (btn) addToCart(btn.dataset.add);
+      });
+
+      cartList.addEventListener('click', (e) => {
+        const inc = e.target.closest('[data-inc]');
+        const dec = e.target.closest('[data-dec]');
+        const rem = e.target.closest('[data-remove]');
+
+        if (inc) changeQty(inc.dataset.inc, 1);
+        if (dec) changeQty(dec.dataset.dec, -1);
+        if (rem) removeItem(rem.dataset.remove);
+      });
+
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentFilter = btn.dataset.filter;
+          renderProducts();
+        });
+      });
+
+      openCartBtn.addEventListener('click', () => cartBackdrop.classList.add('open'));
+      closeCartBtn.addEventListener('click', () => cartBackdrop.classList.remove('open'));
+      cartBackdrop.addEventListener('click', (e) => {
+        if (e.target === cartBackdrop) cartBackdrop.classList.remove('open');
+      });
+
+      checkoutForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (cart.length === 0) return;
+
+        const name = document.getElementById('buyerName').value.trim();
+        const note = document.getElementById('buyerNote').value.trim();
+        const itemsText = cart.map((item) => `- ${item.title} (${item.qty}x): ${formatRupiah(item.price * item.qty)}`).join('\n');
+        const totalText = formatRupiah(cart.reduce((sum, item) => sum + item.price * item.qty, 0));
+
+        alert(`Pesanan berhasil dibuat!\n\nNama: ${name}\nInfo/Catatan: ${note}\n\nDaftar Barang:\n${itemsText}\n\nTotal: ${totalText}`);
+
+        cart = [];
+        checkoutForm.reset();
+        renderCart();
+        cartBackdrop.classList.remove('open');
+      });
+
+      renderProducts();
+      renderCart();
+    </script>
+  </body>
+</html>
